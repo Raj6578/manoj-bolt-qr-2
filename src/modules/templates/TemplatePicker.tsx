@@ -60,7 +60,7 @@ export default function TemplatePicker() {
     if (!user) return;
     const definition = templateRegistry[template.key];
     if (!definition || definition.meta.isPremium || template.is_premium) {
-      showToast('Premium templates coming soon.');
+      showToast(`${template.name} is a premium theme (${Number(template.price).toFixed(2)}). Checkout is coming soon — it will be a one-time purchase, not a subscription.`);
       return;
     }
     setSaving(template.id);
@@ -90,9 +90,9 @@ export default function TemplatePicker() {
           return <article key={template.id} className={`overflow-hidden rounded-3xl border-2 bg-white transition-all ${active ? 'border-black shadow-[5px_5px_0_0_#c9f03d]' : 'border-black/10 hover:-translate-y-1 hover:border-black/25 hover:shadow-lg'}`}>
             <button type="button" onClick={() => selectTemplate(template)} className="block w-full text-left" aria-label={`Select ${template.name} template`}>
               <div className="h-64 overflow-hidden border-b border-black/8 bg-bq-bg"><div className="origin-top scale-[0.82]"> <Template profile={previewProfile} socialLinks={previewSocialLinks} education={previewEducation} experience={previewExperience} level="preview" /></div></div>
-              <div className="p-4"><div className="flex items-center gap-2"><h3 className="font-display text-lg font-bold">{template.name}</h3>{(template.is_premium || definition.meta.isPremium) && <span className="ml-auto flex items-center gap-1 rounded-full bg-black px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-lime-300"><Lock size={10} /> Premium</span>}</div><p className="mt-1 min-h-8 text-xs leading-relaxed text-black/45">{template.description || definition.meta.description}</p></div>
+              <div className="p-4"><div className="flex items-center gap-2"><h3 className="font-display text-lg font-bold">{template.name}</h3>{(template.is_premium || definition.meta.isPremium) && <span className="ml-auto flex items-center gap-1 rounded-full bg-black px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-lime-300"><Lock size={10} /> ${Number(template.price).toFixed(2)}</span>}</div><p className="mt-1 min-h-8 text-xs leading-relaxed text-black/45">{template.description || definition.meta.description}</p></div>
             </button>
-            <div className="px-4 pb-4">{active ? <div className="flex items-center gap-1 text-sm font-semibold"><Check size={15} /> Selected</div> : template.is_premium || definition.meta.isPremium ? <Button type="button" variant="secondary" size="sm" className="w-full" onClick={() => showToast('Premium templates coming soon.')}>Premium coming soon</Button> : <Button type="button" variant="dark" size="sm" className="w-full" disabled={saving === template.id} onClick={() => selectTemplate(template)}>{saving === template.id ? 'Saving…' : 'Use this template'}</Button>}</div>
+            <div className="px-4 pb-4">{active ? <div className="flex items-center gap-1 text-sm font-semibold"><Check size={15} /> Selected</div> : template.is_premium || definition.meta.isPremium ? <Button type="button" variant="dark" size="sm" className="w-full" onClick={() => selectTemplate(template)}>Unlock for ${Number(template.price).toFixed(2)}</Button> : <Button type="button" variant="dark" size="sm" className="w-full" disabled={saving === template.id} onClick={() => selectTemplate(template)}>{saving === template.id ? 'Saving…' : 'Use this template'}</Button>}</div>
           </article>;
         })}
       </div>

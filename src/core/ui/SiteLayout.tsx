@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Button } from '@/core/ui/Button';
 
 const links = [
+  { to: '/themes', label: 'Themes' },
   { to: '/how-to-use', label: 'How to use' },
   { to: '/share-qr', label: 'Share QR' },
   { to: '/integrations', label: 'Integrations' },
@@ -95,7 +96,7 @@ function SiteFooter() {
           </p>
         </div>
         {[
-          { title: 'Product', items: [['How to use', '/how-to-use'], ['Pricing', '/pricing'], ['Integrations', '/integrations'], ['Share QR', '/how-to-use#share']] },
+          { title: 'Product', items: [['Themes', '/themes'], ['How to use', '/how-to-use'], ['Pricing', '/pricing'], ['Integrations', '/integrations'], ['Share QR', '/how-to-use#share']] },
           { title: 'Use cases', items: [['Connect with people', '/connect'], ['Job applications', '/jobs'], ['Freelancers', '/pricing'], ['Students', '/how-to-use']] },
           { title: 'Company', items: [['About us', '/about'], ['Contact', '/connect'], ['Sign up', '/signup'], ['Log in', '/login']] },
         ].map((column) => (

@@ -13,12 +13,12 @@ const plans = [
     highlight: false,
   },
   {
-    name: 'Premium',
-    price: '$4.99',
-    period: 'one-time, coming soon',
-    copy: 'Distinctive templates for when first impressions matter most.',
-    features: ['Everything in Free', 'Executive & Creative templates', 'Priority access to new layouts', 'Supports BioQR\'s future'],
-    cta: 'Join waitlist',
+    name: 'Premium themes',
+    price: '$0.50–$0.80',
+    period: 'one-time per theme',
+    copy: 'Distinctive templates for when first impressions matter most. Buy only the ones you love.',
+    features: ['Everything in Free', '6 premium themes: Executive, Creative, Elegant, Corporate, Tech & Timeline', 'One-time purchase per theme — no subscription', 'Switch themes anytime, your data stays'],
+    cta: 'Browse themes',
     highlight: true,
   },
 ];
@@ -29,8 +29,8 @@ const comparison: [string, boolean, boolean][] = [
   ['QR code downloads', true, true],
   ['Time-limited share links', true, true],
   ['Resume PDF export', true, true],
-  ['Free templates (3)', true, true],
-  ['Premium templates (2)', false, true],
+  ['Free themes (5)', true, true],
+  ['Premium themes (6)', false, true],
   ['Early access to new layouts', false, true],
 ];
 
@@ -74,7 +74,7 @@ export default function PricingPage() {
                 ))}
               </ul>
               <Link
-                to={plan.highlight ? '/signup' : '/signup'}
+                to={plan.highlight ? '/themes' : '/signup'}
                 className={`mt-7 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-transform hover:-translate-y-0.5 ${
                   plan.highlight ? 'bg-bq-dark text-lime-300 shadow-[4px_4px_0_0_#c9f03d]' : 'bg-lime-300 text-black shadow-[4px_4px_0_0_rgba(0,0,0,0.85)]'
                 }`}
@@ -110,7 +110,7 @@ export default function PricingPage() {
             </table>
           </div>
           <p className="mt-4 text-center text-xs text-black/40">
-            Premium templates are not purchasable yet — the free plan is generous on purpose.
+            Premium themes are one-time purchases of $0.50–$0.80 each — checkout is coming soon. The free plan is generous on purpose.
           </p>
         </div>
       </section>
@@ -120,7 +120,7 @@ export default function PricingPage() {
           items={[
             ['No hidden limits', 'Unlimited edits, shares and PDF exports on the free plan — not a trial.'],
             ['Privacy included', 'Visibility toggles and expiring links are core features, not paywalls.'],
-            ['Fair premium', 'When paid templates launch, they are one-time purchases, not subscriptions.'],
+            ['Fair premium', 'Paid themes are one-time purchases of $0.50–$0.80 each, never a subscription.'],
             ['Students welcome', 'Everything a first job search needs is free, forever.'],
             ['Own your data', 'Export your resume PDF and contacts anytime — leaving is easy, staying is easier.'],
             ['Built to last', 'Your permanent link outlives every platform redesign we ship.'],

@@ -4,7 +4,7 @@ const meta: TemplateMeta = {
   key: 'executive',
   name: 'Executive',
   isPremium: true,
-  price: 4.99,
+  price: 0.8,
   description: 'A refined executive profile with confident modern structure.',
 };
 

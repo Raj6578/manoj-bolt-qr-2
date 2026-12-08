@@ -7,11 +7,13 @@ import IntegrationsPage from './pages/IntegrationsPage';
 import JobsPage from './pages/JobsPage';
 import PricingPage from './pages/PricingPage';
 import AboutPage from './pages/AboutPage';
+import ThemesPage from './pages/ThemesPage';
 
 const marketingModule: Module = {
   id: 'marketing',
   routes: [
     { path: '/', element: <LandingPage /> },
+    { path: '/themes', element: <ThemesPage /> },
     { path: '/how-to-use', element: <HowToUsePage /> },
     { path: '/connect', element: <ConnectPage /> },
     { path: '/share-qr', element: <ShareQrDocsPage /> },
