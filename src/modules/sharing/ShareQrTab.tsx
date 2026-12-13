@@ -196,15 +196,15 @@ export default function ShareQrTab() {
     showToast('Link copied to clipboard.');
   }
 
-  async function revoke(token: string) {
+  async function removeShare(token: string) {
     setTokens((prev) => prev.filter((row) => row.token !== token));
     if (activeToken?.token === token) setActiveToken(null);
-    const { error: revokeError } = await supabase
+    const { error: deleteError } = await supabase
       .from('share_tokens')
-      .update({ revoked: true })
+      .delete()
       .eq('token', token);
-    if (revokeError) {
-      setError('Could not revoke that share. Please try again.');
+    if (deleteError) {
+      setError('Could not remove that share. Please try again.');
       supabase
         .from('share_tokens')
         .select('token,level,created_at,expires_at,view_count,revoked,is_permanent')
@@ -212,7 +212,7 @@ export default function ShareQrTab() {
         .order('created_at', { ascending: false })
         .then(({ data: rows }) => setTokens((rows ?? []) as ShareTokenRow[]));
     } else {
-      showToast('Share revoked.');
+      showToast('Share removed from your history.');
     }
   }
 
@@ -417,11 +417,17 @@ export default function ShareQrTab() {
                           <Button type="button" variant="ghost" size="sm" className="gap-1 text-xs" onClick={() => shareRow(row)}>
                             <Share2 size={13} /> Share
                           </Button>
-                          <Button type="button" variant="ghost" size="sm" className="gap-1 text-xs text-red-500 hover:bg-red-50" onClick={() => revoke(row.token)}>
-                            <Trash2 size={13} /> Remove
-                          </Button>
                         </>
                       )}
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="gap-1 text-xs text-red-500 hover:bg-red-50"
+                        onClick={() => removeShare(row.token)}
+                      >
+                        <Trash2 size={13} /> Remove
+                      </Button>
                     </span>
                   </div>
                   {showQr && (

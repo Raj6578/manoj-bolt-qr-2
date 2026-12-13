@@ -23,8 +23,8 @@ export async function fetchActiveShares(userId: string): Promise<ShareRow[]> {
   return (data ?? []) as ShareRow[];
 }
 
-export async function revokeToken(token: string): Promise<void> {
-  const { error } = await supabase.from('share_tokens').update({ revoked: true }).eq('token', token);
+export async function deleteToken(token: string): Promise<void> {
+  const { error } = await supabase.from('share_tokens').delete().eq('token', token);
   if (error) throw error;
 }
 

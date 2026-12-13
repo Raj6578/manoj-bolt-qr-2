@@ -10,7 +10,7 @@ import { config } from '../../core/config';
 import { Body, Button, Card, Screen, Title, Toast, Loader } from '../../core/ui';
 import { useOnline } from '../../core/hooks/useOnline';
 import { cacheContactQr, clearCachedContactQr, getCachedContactQr, type CachedQr } from '../../core/utils/qrCache';
-import { fetchActiveShares, revokeToken, type ShareRow } from './shares';
+import { fetchActiveShares, deleteToken, type ShareRow } from './shares';
 import { fetchShareViews, type ShareView } from './insights';
 import { formatCountdown } from './countdown';
 import { ShowQrFullScreen } from './ShowQrFullScreen';
@@ -168,9 +168,9 @@ export function ShowQrScreen() {
 
   async function handleRevoke(token: string) {
     try {
-      await revokeToken(token);
+      await deleteToken(token);
     } catch {
-      setError('Could not revoke that QR. Please try again.');
+      setError('Could not remove that QR. Please try again.');
       return;
     }
     await clearCachedContactQr();
